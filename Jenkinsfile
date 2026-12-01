@@ -9,11 +9,12 @@ bat 'docker build -t sumanth4854/demoobook:v3 .'
 }
 
 stage('Push Docker Image') {
+
 steps {
 withCredentials([usernamePassword(credentialsId: 'dockerhub_credentials',
 usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
 bat 'docker login -u %USERNAME% -p %PASSWORD%'
-bat 'docker push sumanth4854/demoobook:v3 
+bat 'docker push sumanth4854/demoobook:v3'
 }
 }
 }
