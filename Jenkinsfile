@@ -4,7 +4,7 @@ agent any
 stages {
 stage('Build Docker Image') {
 steps {
-bat 'docker build -t nehapmca/demobook:v1 .'
+bat 'docker build -t sumanth4854/demoobook:v3 .'
 }
 }
 
@@ -13,14 +13,14 @@ steps {
 withCredentials([usernamePassword(credentialsId: 'dockerhub_credentials',
 usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
 bat 'docker login -u %USERNAME% -p %PASSWORD%'
-bat 'docker push nehapmca/demobook:v1'
+bat 'docker push sumanth4854/demoobook:v3 
 }
 }
 }
 
 stage('Run Container') {
 steps {
-bat 'docker run -d -p 7070:80 nehapmca/demobook:v1'
+bat 'docker run -d -p 9090:80 sumanth4854/demoobook:v3'
 }
 }
 }
