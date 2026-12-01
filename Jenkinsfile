@@ -1,28 +1,28 @@
 pipeline {
-agent any
+    agent any
 
-stages {
-stage('Build Docker Image') {
-steps {
-bat 'docker build -t sumanth4854/demoobook:v3 .'
-}
-}
+    stages {
+        stage('Build Docker Image') {
+            steps {
+                bat 'docker build -t sumanth4854/demoobook:v3 .'
+            }
+        }
 
-stage('Push Docker Image') {
+        stage('Push Docker Image') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub_credentials',
+                    usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
+                    bat 'docker login -u %USERNAME% -p %PASSWORD%'
+                    bat 'docker push sumanth4854/demoobook:v3'
+                }
+            }
+        }
 
-steps {
-withCredentials([usernamePassword(credentialsId: 'dockerhub_credentials',
-usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
-bat 'docker login -u %USERNAME% -p %PASSWORD%'
-bat 'docker push sumanth4854/demoobook:v3'
-}
-}
-}
-
-stage('Run Container') {
-steps {
-bat 'docker run -d -p 9090:80 sumanth4854/demoobook:v3'
-}
-}
-}
+        stage('Run Container') {
+            steps {
+                bat 'docker rm -f demoobook || exit 0'
+                bat 'docker run -d --name demoobook -p 9090:80 sumanth4854/demoobook:v3'
+            }
+        }
+    }
 }
